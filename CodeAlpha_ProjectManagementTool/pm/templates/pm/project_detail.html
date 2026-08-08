@@ -1,0 +1,55 @@
+{% extends "pm/base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="project-header">
+    <h1>{{ project.name }}</h1>
+    <p>{{ project.description }}</p>
+    <p class="project-meta">Owner: {{ project.owner.username }} · Members: {% for m in project.members.all %}{{ m.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+</div>
+
+<details class="collapsible">
+    <summary>➕ Add Task</summary>
+    <form method="post" class="inline-block-form">
+        {% csrf_token %}
+        {{ task_form.as_p }}
+        <button type="submit" name="add_task" class="btn btn-small">Add Task</button>
+    </form>
+</details>
+
+<details class="collapsible">
+    <summary>👥 Add Member</summary>
+    <form method="post" class="inline-block-form">
+        {% csrf_token %}
+        {{ member_form.as_p }}
+        <button type="submit" name="add_member" class="btn btn-small">Add Member</button>
+    </form>
+</details>
+
+<div class="board">
+    <div class="board-column">
+        <h3>📝 To Do</h3>
+        {% for task in tasks_by_status.todo %}
+            {% include "pm/_task_card.html" %}
+        {% empty %}
+            <p class="empty-col">No tasks</p>
+        {% endfor %}
+    </div>
+    <div class="board-column">
+        <h3>🔧 In Progress</h3>
+        {% for task in tasks_by_status.in_progress %}
+            {% include "pm/_task_card.html" %}
+        {% empty %}
+            <p class="empty-col">No tasks</p>
+        {% endfor %}
+    </div>
+    <div class="board-column">
+        <h3>✅ Done</h3>
+        {% for task in tasks_by_status.done %}
+            {% include "pm/_task_card.html" %}
+        {% empty %}
+            <p class="empty-col">No tasks</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

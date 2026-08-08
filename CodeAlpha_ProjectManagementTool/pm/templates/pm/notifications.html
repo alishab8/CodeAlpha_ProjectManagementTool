@@ -1,0 +1,16 @@
+{% extends "pm/base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<h1>Notifications</h1>
+<ul class="notif-list">
+    {% for note in notifications %}
+    <li class="{% if not note.is_read %}unread{% endif %}">
+        <a href="{{ note.link }}">{{ note.message }}</a>
+        <span class="comment-date">{{ note.created_at|date:"M d, H:i" }}</span>
+    </li>
+    {% empty %}
+    <li>No notifications yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

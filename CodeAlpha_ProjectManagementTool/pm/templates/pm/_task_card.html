@@ -1,0 +1,17 @@
+<div class="task-card">
+    <a href="{% url 'task_detail' task.pk %}" class="task-title">{{ task.title }}</a>
+    {% if task.assigned_to %}
+        <p class="task-assignee">👤 {{ task.assigned_to.username }}</p>
+    {% endif %}
+    {% if task.due_date %}
+        <p class="task-due">📅 {{ task.due_date }}</p>
+    {% endif %}
+    <form action="{% url 'task_update_status' task.pk %}" method="post" class="status-form">
+        {% csrf_token %}
+        <select name="status" onchange="this.form.submit()">
+            <option value="todo" {% if task.status == "todo" %}selected{% endif %}>To Do</option>
+            <option value="in_progress" {% if task.status == "in_progress" %}selected{% endif %}>In Progress</option>
+            <option value="done" {% if task.status == "done" %}selected{% endif %}>Done</option>
+        </select>
+    </form>
+</div>

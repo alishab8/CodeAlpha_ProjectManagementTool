@@ -1,0 +1,32 @@
+{% extends "pm/base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'project_detail' project.pk %}" class="back-link">&larr; Back to {{ project.name }}</a>
+
+<div class="task-detail-card">
+    <h1>{{ task.title }}</h1>
+    <p class="task-status status-{{ task.status }}">{{ task.get_status_display }}</p>
+    <p>{{ task.description }}</p>
+    {% if task.assigned_to %}<p>👤 Assigned to: {{ task.assigned_to.username }}</p>{% endif %}
+    {% if task.due_date %}<p>📅 Due: {{ task.due_date }}</p>{% endif %}
+</div>
+
+<h3>Comments</h3>
+<form method="post" class="comment-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-small">Comment</button>
+</form>
+
+<ul class="comment-list">
+    {% for comment in task.comments.all %}
+    <li>
+        <strong>{{ comment.author.username }}</strong>: {{ comment.content }}
+        <span class="comment-date">{{ comment.created_at|date:"M d, H:i" }}</span>
+    </li>
+    {% empty %}
+    <li>No comments yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
